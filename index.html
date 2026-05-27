@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Pratik Bhoir | DevOps Engineer | Portfolio</title>
+    <!-- Google Fonts + Font Awesome -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: radial-gradient(circle at 10% 20%, #0B1120, #03050C);
+            color: #EFF6FF;
+            line-height: 1.5;
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+
+        /* animated cursor glow */
+        .cursor-glow {
+            position: fixed;
+            width: 320px;
+            height: 320px;
+            background: radial-gradient(circle, rgba(59,130,246,0.2) 0%, rgba(0,0,0,0) 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            transform: translate(-50%, -50%);
+            z-index: 9999;
+            transition: transform 0.08s linear;
+            mix-blend-mode: screen;
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 2rem 2rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* floating hero animation */
+        .hero {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            margin-bottom: 3rem;
+            margin-top: 0.5rem;
+            animation: floatUp 0.9s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+        }
+
+        .avatar {
+            width: 130px;
+            height: 130px;
+            background: linear-gradient(145deg, #2563EB, #7C3AED);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 20px 35px -12px #2563EB70;
+            transition: all 0.3s ease;
+            animation: softPulse 3s infinite alternate;
+        }
+
+        .avatar i {
+            font-size: 4.2rem;
+            color: white;
+            filter: drop-shadow(0 2px 8px rgba(0,0,0,0.3));
+        }
+
+        .avatar:hover {
+            transform: scale(1.03);
+            box-shadow: 0 25px 45px -10px #3B82F6;
+        }
+
+        h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #FFFFFF, #94A3F8, #A78BFA);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            letter-spacing: -0.02em;
+        }
+
+        .badge-title {
+            display: inline-block;
+            background: rgba(37, 99, 235, 0.2);
+            backdrop-filter: blur(8px);
+            padding: 0.4rem 1.2rem;
+            border-radius: 40px;
+            font-size: 1rem;
+            font-weight: 600;
+            margin-top: 0.8rem;
+            border: 1px solid #3B82F680;
+            color: #BFDBFE;
+        }
+
+        /* about card premium */
+        .about-card {
+            background: rgba(17, 27, 45, 0.7);
+            backdrop-filter: blur(12px);
+            border-radius: 2rem;
+            padding: 2rem 2rem;
+            margin: 2rem 0 2rem;
+            border: 1px solid rgba(59, 130, 246, 0.4);
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 20px 35px -12px rgba(0,0,0,0.4);
+        }
+
+        .about-card:hover {
+            border-color: #3B82F6;
+            transform: translateY(-4px);
+            box-shadow: 0 28px 40px -15px #2563EB40;
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .section-title i {
+            font-size: 1.8rem;
+            color: #3B82F6;
+        }
+
+        .about-text {
+            font-size: 1.05rem;
+            line-height: 1.65;
+            color: #E2E8F0;
+            margin-bottom: 1.5rem;
+        }
+
+        .info-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin: 1.5rem 0 0.5rem;
+        }
+
+        .info-chip {
+            background: #1E293B90;
+            padding: 0.5rem 1.2rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            border: 1px solid #3B82F650;
+            transition: all 0.2s;
+            backdrop-filter: blur(4px);
+        }
+
+        .info-chip i {
+            margin-right: 8px;
+            color: #60A5FA;
+        }
+
+        .info-chip:hover {
+            background: #2563EB60;
+            transform: translateY(-2px);
+            border-color: #94A3F8;
+        }
+
+        /* skills section */
+        .skills-section {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.8rem;
+            margin: 2rem 0;
+        }
+
+        .skill-card {
+            flex: 1;
+            min-width: 210px;
+            background: rgba(15, 23, 42, 0.65);
+            backdrop-filter: blur(6px);
+            padding: 1.5rem;
+            border-radius: 1.8rem;
+            border: 1px solid #2D3A5E;
+            transition: all 0.25s;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-7px);
+            border-color: #8B5CF6;
+            background: #111827CC;
+        }
+
+        .skill-card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .skill-tags span {
+            background: #1E2A44;
+            padding: 0.35rem 1rem;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+
+        .skill-tags span:hover {
+            background: #3B82F6;
+            transform: scale(0.97);
+            cursor: default;
+        }
+
+        /* achievements & stats */
+        .achievements {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 1.2rem;
+            margin: 2rem 0;
+        }
+
+        .achieve-card {
+            background: #0F172ABA;
+            backdrop-filter: blur(8px);
+            border-radius: 1.5rem;
+            padding: 1rem 1.2rem;
+            text-align: center;
+            flex: 1;
+            min-width: 140px;
+            border-bottom: 3px solid #3B82F6;
+            transition: all 0.2s;
+        }
+
+        .achieve-card i {
+            font-size: 2rem;
+            color: #60A5FA;
+            margin-bottom: 8px;
+        }
+
+        .achieve-name {
+            font-weight: 700;
+            font-size: 1rem;
+            letter-spacing: -0.2px;
+            margin-top: 6px;
+        }
+
+        /* GitHub & social */
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.8rem;
+            margin: 2.5rem 0 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .social-btn {
+            background: rgba(255,255,255,0.05);
+            width: 55px;
+            height: 55px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 40px;
+            font-size: 1.8rem;
+            transition: all 0.3s;
+            color: #CBD5E1;
+            text-decoration: none;
+            border: 1px solid #334155;
+            backdrop-filter: blur(4px);
+        }
+
+        .social-btn:hover {
+            background: #3B82F6;
+            color: white;
+            transform: translateY(-6px);
+            border-color: white;
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem 0 1rem;
+            font-size: 0.8rem;
+            color: #7E8BAA;
+            border-top: 1px solid #1F2A48;
+            margin-top: 1.5rem;
+        }
+
+        /* animations */
+        @keyframes floatUp {
+            0% { opacity: 0; transform: translateY(35px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes softPulse {
+            0% { box-shadow: 0 10px 20px -8px #2563EB80; }
+            100% { box-shadow: 0 20px 40px -5px #7C3AEDB0; }
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.7s ease-out;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @media (max-width: 680px) {
+            .container {
+                padding: 1.2rem;
+            }
+            h1 {
+                font-size: 2.2rem;
+            }
+            .section-title {
+                font-size: 1.5rem;
+            }
+            .avatar {
+                width: 100px;
+                height: 100px;
+            }
+            .avatar i {
+                font-size: 3rem;
+            }
+            .skill-card {
+                min-width: 100%;
+            }
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0B1120;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #3B82F6;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="cursor-glow" id="cursorGlow"></div>
+
+<div class="container">
+    <!-- HERO SECTION -->
+    <div class="hero">
+        <div class="avatar">
+            <i class="fas fa-cloud-upload-alt"></i>
+        </div>
+        <h1>Pratik Bhoir</h1>
+        <div class="badge-title">
+            <i class="fas fa-cogs"></i> DevOps Engineer | Automate • Scale • Secure
+        </div>
+    </div>
+
+    <!-- ABOUT ME CARD (Custom with full bio) -->
+    <div class="about-card reveal" id="aboutMain">
+        <div class="section-title">
+            <i class="fas fa-user-astronaut"></i>
+            <span>📌 About Me</span>
+        </div>
+        <div class="about-text">
+            Hey! I'm <strong>Pratik Bhoir</strong>, a passionate DevOps Engineer with 2+ years of hands-on experience in building scalable infrastructure, automating workflows, and bridging the gap between development and operations. 
+            I thrive on optimizing CI/CD pipelines, container orchestration, and cloud-native solutions. My belief: "Reliable systems start with clean automation and a culture of collaboration." 
+            <br><br>
+            Currently based in <strong>Thane (West)</strong>, I work on end-to-end deployment strategies, infrastructure as code, and monitoring ecosystems. I've contributed to high-impact tools like <strong>XQL Tools</strong>, <strong>Coutloot Swipe</strong>, <strong>Sixart</strong>, and <strong>RedSales</strong>, sharpening my expertise in real-world production environments. When I'm not configuring clusters or debugging pipelines, I love exploring new tech, sharing knowledge, and building resilient architectures.
+        </div>
+        <div class="info-grid">
+            <div class="info-chip"><i class="fas fa-map-pin"></i> Thane (West), India</div>
+            <div class="info-chip"><i class="fas fa-calendar-alt"></i> 2+ years experience</div>
+            <div class="info-chip"><i class="fas fa-code-branch"></i> CI/CD enthusiast</div>
+            <div class="info-chip"><i class="fas fa-shield-alt"></i> Security-first mindset</div>
+        </div>
+    </div>
+
+    <!-- SKILLS SECTION: core devops + tools -->
+    <div class="skills-section reveal">
+        <div class="skill-card">
+            <h3><i class="fab fa-linux"></i> Core DevOps</h3>
+            <div class="skill-tags">
+                <span>Linux Expert</span><span>Docker</span><span>Kubernetes</span><span>Jenkins</span>
+                <span>Git/GitHub</span><span>Terraform</span><span>Monitoring</span><span>Networking</span>
+            </div>
+        </div>
+        <div class="skill-card">
+            <h3><i class="fas fa-chart-line"></i> Monitoring & Cloud</h3>
+            <div class="skill-tags">
+                <span>Prometheus</span><span>Grafana</span><span>AWS basics</span><span>Azure DevOps</span>
+                <span>Ansible</span><span>Helm</span>
+            </div>
+        </div>
+        <div class="skill-card">
+            <h3><i class="fas fa-heart"></i> Hobbies & Interests</h3>
+            <div class="skill-tags">
+                <span>Open Source</span><span>Tech Blogging</span><span>Chess</span>
+                <span>Gaming</span><span>Traveling</span><span>Astronomy</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- ACHIEVEMENTS (Projects highlights) -->
+    <div class="achievements reveal">
+        <div class="achieve-card">
+            <i class="fas fa-tools"></i>
+            <div class="achieve-name">XQL Tools</div>
+            <small style="font-size:0.7rem;">automation framework</small>
+        </div>
+        <div class="achieve-card">
+            <i class="fas fa-shopping-cart"></i>
+            <div class="achieve-name">Coutloot Swipe</div>
+            <small style="font-size:0.7rem;">scalable backend</small>
+        </div>
+        <div class="achieve-card">
+            <i class="fas fa-palette"></i>
+            <div class="achieve-name">Sixart</div>
+            <small style="font-size:0.7rem;">CI/CD pipelines</small>
+        </div>
+        <div class="achieve-card">
+            <i class="fas fa-chart-simple"></i>
+            <div class="achieve-name">RedSales</div>
+            <small style="font-size:0.7rem;">monitoring stack</small>
+        </div>
+    </div>
+
+    <!-- additional achievement / devops story -->
+    <div class="about-card reveal" style="margin-top: 0.2rem;">
+        <div class="section-title">
+            <i class="fas fa-rocket"></i>
+            <span>⚡ key achievements</span>
+        </div>
+        <div class="about-text">
+            🚀 <strong>XQL Tools</strong> – Engineered automation scripts reducing deployment time by 40%. <br>
+            📱 <strong>Coutloot Swipe</strong> – Optimized container orchestration for high-traffic swipe feature, ensuring 99.9% uptime. <br>
+            🎨 <strong>Sixart</strong> – Designed end-to-end Jenkins pipeline integrating SonarQube and Docker builds. <br>
+            📊 <strong>RedSales</strong> – Implemented real-time monitoring dashboards (Prometheus + Grafana) and alerting rules. <br><br>
+            Passionate about infrastructure as code and always refining Kubernetes workflows. Certified in Linux administration and continuously exploring GitOps.
+        </div>
+        <div class="info-grid">
+            <div class="info-chip"><i class="fab fa-docker"></i> 15+ dockerized apps</div>
+            <div class="info-chip"><i class="fas fa-cloud"></i> k8s cluster setup</div>
+            <div class="info-chip"><i class="fas fa-tachometer-alt"></i> 99.9% SLA maintained</div>
+        </div>
+    </div>
+
+    <!-- GitHub Link + social zone -->
+    <div class="social-links reveal">
+        <a href="https://github.com/anonymous-Pratik" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="GitHub">
+            <i class="fab fa-github"></i>
+        </a>
+        <a href="#" class="social-btn" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+        <a href="#" class="social-btn" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+        <a href="#" class="social-btn" aria-label="DevOps Community"><i class="fas fa-terminal"></i></a>
+    </div>
+    <div style="text-align: center; margin-top: -0.5rem;">
+        <span class="info-chip" style="background:#1E293B;"><i class="fab fa-github"></i> github.com/anonymous-Pratik</span>
+    </div>
+
+    <footer>
+        <i class="fas fa-infinity"></i> DevOps Engineer • Automate • Innovate • Pratik Bhoir — 2025
+    </footer>
+</div>
+
+<script>
+    // interactive cursor glow (desktop only)
+    const cursor = document.getElementById('cursorGlow');
+    if (cursor) {
+        document.addEventListener('mousemove', (e) => {
+            cursor.style.left = e.clientX + 'px';
+            cursor.style.top = e.clientY + 'px';
+        });
+        const isTouch = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
+        if (isTouch) cursor.style.display = 'none';
+    }
+
+    // reveal on scroll
+    const revealElements = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('active');
+            }
+        });
+    }, { threshold: 0.1, rootMargin: "0px 0px -10px 0px" });
+    revealElements.forEach(el => observer.observe(el));
+
+    // subtle parallax tilt on hero mouse move
+    const heroDiv = document.querySelector('.hero');
+    if (heroDiv && !('ontouchstart' in window)) {
+        document.addEventListener('mousemove', (e) => {
+            const xAxis = (window.innerWidth / 2 - e.pageX) / 55;
+            const yAxis = (window.innerHeight / 2 - e.pageY) / 55;
+            heroDiv.style.transform = `perspective(1000px) rotateY(${xAxis * 0.2}deg) rotateX(${yAxis * 0.15}deg)`;
+        });
+        heroDiv.addEventListener('mouseleave', () => {
+            heroDiv.style.transform = 'perspective(1000px) rotateY(0deg) rotateX(0deg)';
+        });
+    }
+
+    // extra animation: glitch-free hover for info-chips and links
+    const chips = document.querySelectorAll('.info-chip, .skill-tags span');
+    chips.forEach(chip => {
+        chip.addEventListener('click', () => {
+            chip.style.backgroundColor = '#3B82F670';
+            setTimeout(() => { chip.style.backgroundColor = ''; }, 200);
+        });
+    });
+
+    // dynamic greeting (makes it personal)
+    const aboutPara = document.querySelector('.about-card .about-text');
+    if (aboutPara) {
+        const hour = new Date().getHours();
+        let greet = '';
+        if (hour < 12) greet = '🌞 Good morning! ';
+        else if (hour < 18) greet = '☀️ Good afternoon! ';
+        else greet = '🌙 Good evening! ';
+        if (!aboutPara.innerText.includes(greet)) {
+            aboutPara.innerHTML = `<span style="opacity:0.8;">${greet}</span> ${aboutPara.innerHTML}`;
+        }
+    }
+
+    // hover effect on avatar
+    const avatar = document.querySelector('.avatar');
+    if(avatar) {
+        avatar.addEventListener('mouseenter', () => {
+            avatar.style.animation = 'none';
+            avatar.style.transform = 'scale(1.02)';
+        });
+        avatar.addEventListener('mouseleave', () => {
+            avatar.style.animation = 'softPulse 3s infinite alternate';
+            avatar.style.transform = 'scale(1)';
+        });
+    }
+
+    // console log fun
+    console.log("🚀 Portfolio ready — Pratik Bhoir, DevOps Engineer. Fully animated & mobile first.");
+</script>
+</body>
+</html>
